@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a bug in the CatNet ecosystem
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: repository
+    attributes:
+      label: Affected repository
+      options:
+        - catnet-io/engine
+        - catnet-io/catnet
+        - catnet-io/app
+        - catnet-io/tui
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "e.g. v0.4.1"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened? What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        OS: macOS 15 / Ubuntu 24.04 / Windows 11
+        Go: 1.26.x
+        Architecture: amd64 / arm64
