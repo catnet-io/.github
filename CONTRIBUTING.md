@@ -26,6 +26,79 @@ Do not edit them by hand: change the GoReleaser configuration in `catnet` or `tu
 - Use [Conventional Commits](https://www.conventionalcommits.org/) and write in English.
 - Make sure the build and tests pass, and update the documentation when behavior changes.
 
+## Engineering standards
+
+These rules apply to every repository. Where CI can check a rule, it does.
+
+### Least privilege
+
+- Workflows start from `permissions: {}` or `contents: read`. A job that needs more declares it
+  for itself only.
+- Checkouts use `persist-credentials: false`, so later steps cannot reuse the job token.
+- Release jobs run in the `release` environment. The token that updates the package repositories
+  is a fine-grained token limited to `homebrew-tap` and `scoop-bucket`, with write access to
+  contents and nothing else.
+- CatNet runs without administrator rights. A feature that needs them must say so and must not
+  make them a requirement for the rest of the program.
+
+### Public and private repositories
+
+Code, packages, documentation for users, and this policy are public: Go modules, Homebrew, and
+Scoop need public repositories. Internal audits, working plans, and CI history belong in the
+private `internal` repository.
+
+- **Secrets** go in no repository, private ones included. Use GitHub environment secrets.
+- **Unfixed vulnerabilities** go in a private security advisory of the affected repository.
+
+### Semantic Versioning
+
+Versions follow [SemVer 2.0.0](https://semver.org/) with a `v` prefix.
+
+| Change | Before 1.0 | From 1.0 |
+|---|---|---|
+| Incompatible change to the Go API, commands, flags, exit codes, or JSON output | minor | major |
+| New compatible feature | minor | minor |
+| Bug or security fix | patch | patch |
+
+A release is refused when the tag is not SemVer, is not on `main`, or is a final version with no
+`CHANGELOG.md` section. Published tags are never moved; publish a new patch instead.
+
+#### Releases
+
+- Merging is not releasing. Changes accumulate under `[Unreleased]` in `CHANGELOG.md`.
+- Release once per finished roadmap stage, not per merge. Urgent bug fixes and security fixes are
+  the exception: they ship right away as a patch.
+- Publish a release candidate first, such as `v0.8.0-rc.1`, and test it on Linux, Windows, and
+  macOS. Urgent patches may skip it. Candidates do not reach Homebrew or Scoop.
+- The content of a release sets its number, following the table above. Plans and milestones do
+  not reserve version numbers.
+- 1.0 depends on criteria, not on the previous number: stable commands and API, and installation
+  that works on Linux, Windows, and macOS.
+- Only a maintainer approves a release or a tag.
+
+### Tests first
+
+- Write a failing test, make it pass, then clean up. A bug fix starts with a test that
+  reproduces the bug.
+- Each repository has a minimum coverage in `ci.yml`. Raise it as coverage grows; never lower it
+  to make a build pass.
+- Code that parses external input also needs a fuzz test.
+
+### Clean code
+
+- `gofmt` and `golangci-lint` must pass.
+- Prefer small functions with one purpose and names that explain themselves. Comments explain why,
+  not what.
+- Return errors with context instead of ignoring them.
+- Keep refactoring and behavior changes in separate commits.
+
+### DevSecOps
+
+- Every pull request goes through static analysis (CodeQL, `gosec`) and a scan for known
+  vulnerabilities (`govulncheck`).
+- GitHub Actions are pinned to a full commit SHA, and tools to an exact version.
+- Dependabot proposes updates. Do not merge one with failing checks.
+
 ## Security
 
 Never report a vulnerability in a public issue. Follow the [security policy](SECURITY.md).
