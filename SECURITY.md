@@ -21,15 +21,14 @@ Only the latest release of each repository receives security updates.
 
 **Do not open a public issue for a security vulnerability.**
 
-Report it privately through either channel:
+Open a private report through GitHub Security Advisories in the affected repository:
 
-- **GitHub Security Advisories** *(preferred)* — open a private report in the affected repository:
-  [engine](https://github.com/catnet-io/engine/security/advisories/new),
-  [catnet](https://github.com/catnet-io/catnet/security/advisories/new),
-  [app](https://github.com/catnet-io/app/security/advisories/new), or
-  [tui](https://github.com/catnet-io/tui/security/advisories/new).
-  For packaging issues, use the repository of the packaged tool.
-- **Email** — <fabiomendes@mailfence.com>
+- [engine](https://github.com/catnet-io/engine/security/advisories/new)
+- [catnet](https://github.com/catnet-io/catnet/security/advisories/new)
+- [app](https://github.com/catnet-io/app/security/advisories/new)
+- [tui](https://github.com/catnet-io/tui/security/advisories/new)
+
+For packaging issues, use the repository of the packaged tool.
 
 Please include the affected repository and version, reproduction steps, and the impact you
 observed. Expect an acknowledgement within 5 business days.
