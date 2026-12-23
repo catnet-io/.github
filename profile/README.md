@@ -5,6 +5,8 @@
 Find the live hosts on a network, see their open ports, hostnames, and MAC addresses, and
 export the results. Use CatNet from a script, a terminal UI, or a desktop app.
 
+**[Website](https://catnet-io.github.io/)** · **[Install](https://catnet-io.github.io/install/)** · **[Documentation](https://catnet-io.github.io/docs/)**
+
 ## Choose your interface
 
 | Project | Best for | Status |
