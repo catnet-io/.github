@@ -11,6 +11,8 @@ body:
         - catnet-io/catnet
         - catnet-io/app
         - catnet-io/tui
+        - catnet-io/homebrew-tap
+        - catnet-io/scoop-bucket
     validations:
       required: true
   - type: input
