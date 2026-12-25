@@ -69,7 +69,8 @@ A release is refused when the tag is not SemVer, is not on `main`, or is a final
 - Release once per finished roadmap stage, not per merge. Urgent bug fixes and security fixes are
   the exception: they ship right away as a patch.
 - Publish a release candidate first, such as `v0.8.0-rc.1`, and test it on Linux, Windows, and
-  macOS. Urgent patches may skip it. Candidates do not reach Homebrew or Scoop.
+  macOS. Urgent patches may skip it. In Homebrew and Scoop, candidates reach
+  only the beta packages, such as `catnet-beta`.
 - The content of a release sets its number, following the table above. Plans and milestones do
   not reserve version numbers.
 - 1.0 depends on criteria, not on the previous number: stable commands and API, and installation
